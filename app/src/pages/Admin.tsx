@@ -6,6 +6,7 @@ import { addStudentRoster, changeMemberStatus, removeReportedListing, updateRepo
 import { loadAdminData, type AdminReport as Report } from '../lib/adminData'
 import { useAuth } from '../lib/auth'
 import VisitorStats from '../components/VisitorStats'
+import DealStats from '../components/DealStats'
 
 export default function Admin() {
   const { profile } = useAuth()
@@ -90,6 +91,7 @@ function AdminPage({ account }: { account: string }) {
       {loading && <p className="muted" role="status">Loading administrator data…</p>}
       {loadError && <p role="alert">{loadError} <button disabled={busy || loading} onClick={() => void load()}>Retry</button></p>}
       <VisitorStats />
+      <DealStats />
 
       <h2>Student roster</h2>
       <p className="muted small">Paste current-student emails (separated by spaces, commas or new lines). Anyone listed is approved automatically on sign-up.</p>
