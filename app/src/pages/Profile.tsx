@@ -9,6 +9,7 @@ import PushSetting from '../components/PushSetting'
 import { deleteMyAccount } from '../lib/accountDeletion'
 import { forgetPhotoLinks } from '../lib/photoLinks'
 import { forgetThisDevice } from '../lib/push'
+import OfferEmailSetting from '../components/OfferEmailSetting'
 
 export default function Profile() {
   const { profile, refresh } = useAuth()
@@ -103,6 +104,7 @@ function ProfilePage({ profile, refresh }: { profile: MemberProfile; refresh: ()
 
       <h2>Notifications</h2>
       <PushSetting />
+      <OfferEmailSetting />
 
       <h2>Delete my account</h2>
       <details className="danger-zone">

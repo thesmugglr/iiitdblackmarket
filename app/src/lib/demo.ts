@@ -99,9 +99,11 @@ function builder(table: string) {
 const channel = { on: () => channel, subscribe: () => channel }
 export const demoClient = {
   from: builder,
-  rpc: (name: string) => {
+  rpc: (name: string, args?: Record<string, unknown>) => {
     if (name === 'my_profile') return { maybeSingle: () => Promise.resolve({ data: me, error: null }) }
     if (name === 'admin_profiles') return builder('profiles')
+    if (name === 'my_offer_emails') return Promise.resolve({ data: true, error: null })
+    if (name === 'set_offer_emails') return Promise.resolve({ data: Boolean(args?.p_on), error: null })
     if (name === 'deal_summary') return Promise.resolve({ data: [{ deals_total: 7, deals_7d: 2, deals_30d: 5, amount_inr_total: 8450, rated_smooth: 4, rated_not_smooth: 0, unrated: 3, listings_sold: 9 }], error: null })
     if (name === 'visit_summary') return Promise.resolve({ data: [{ day: '2026-11-16', visitors: 12, new_devices: 5 }, { day: '2026-11-15', visitors: 9, new_devices: 3 }], error: null })
     if (name === 'smooth_deals') return Promise.resolve({ data: 3, error: null })

@@ -418,3 +418,7 @@ enabled = true
 # Push notifications: called by the database with a shared secret, not by signed-in users (docs/push-notifications.md).
 [functions.push]
 verify_jwt = false
+
+# Offer emails: called by the database with a shared secret, not by signed-in users (docs/offer-emails.md).
+[functions.offer-email]
+verify_jwt = false
