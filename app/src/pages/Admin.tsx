@@ -7,6 +7,7 @@ import { loadAdminData, type AdminReport as Report } from '../lib/adminData'
 import { useAuth } from '../lib/auth'
 import VisitorStats from '../components/VisitorStats'
 import DealStats from '../components/DealStats'
+import LiveVisitors from '../components/LiveVisitors'
 
 export default function Admin() {
   const { profile } = useAuth()
@@ -90,6 +91,7 @@ function AdminPage({ account }: { account: string }) {
       {msg && <p className="muted" role="status">{msg}</p>}
       {loading && <p className="muted" role="status">Loading administrator data…</p>}
       {loadError && <p role="alert">{loadError} <button disabled={busy || loading} onClick={() => void load()}>Retry</button></p>}
+      <LiveVisitors />
       <VisitorStats />
       <DealStats />
 

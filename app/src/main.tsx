@@ -6,6 +6,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 import './lib/install'
 import { isConfigured, supabase } from './lib/supabase'
 import { recordVisit } from './lib/visits'
+import { joinPresence } from './lib/presence'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -13,8 +14,12 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 
-// Anonymous once-a-day visit count (production builds only; docs/visit-counter.md).
-if (import.meta.env.PROD && isConfigured) void recordVisit(supabase)
+// Anonymous once-a-day visit count and live open-tab count (production builds only;
+// docs/visit-counter.md, docs/live-visitors.md).
+if (import.meta.env.PROD && isConfigured) {
+  void recordVisit(supabase)
+  joinPresence(supabase)
+}
 
 // Installable app: register the small service worker in production builds only.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
